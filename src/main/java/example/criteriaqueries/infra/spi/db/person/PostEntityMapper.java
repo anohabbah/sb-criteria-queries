@@ -6,4 +6,6 @@ import org.mapstruct.Mapper;
 @Mapper
 interface PostEntityMapper {
     Post toDomain(PostEntity postEntity);
+
+    PostEntity toEntity(Post post);
 }

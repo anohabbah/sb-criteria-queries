@@ -7,13 +7,16 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Component
+@Transactional(readOnly = true)
 @RequiredArgsConstructor
 public class PostAdapter implements PostPort {
-    private final PostRepository postRepository;
+    private final PostEntityRepository postEntityRepository;
     private final EntityManager em;
     private final PostEntityMapper postEntityMapper;
 
@@ -26,5 +29,18 @@ public class PostAdapter implements PostPort {
                 .setFirstResult(0)
                 .setMaxResults(1000)
                 .getResultList().stream().map(postEntityMapper::toDomain).toList();
+    }
+
+    @Override
+    public Optional<Post> findById(Long id) {
+        return postEntityRepository.findById(id).map(postEntityMapper::toDomain);
+    }
+
+    @Override
+    @Transactional
+    public Post save(Post post) {
+        return postEntityMapper.toDomain(
+                postEntityRepository.save(postEntityMapper.toEntity(post))
+        );
     }
 }

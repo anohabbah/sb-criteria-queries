@@ -1,7 +1,10 @@
 package example.criteriaqueries.infra.spi.db.person;
 
+import example.criteriaqueries.infra.config.ApplicationContextProvider;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -11,7 +14,6 @@ import lombok.experimental.SuperBuilder;
 import org.hibernate.proxy.HibernateProxy;
 import org.springframework.data.domain.Auditable;
 import org.springframework.lang.NonNull;
-import org.springframework.web.context.ContextLoader;
 
 import java.time.Instant;
 import java.util.Objects;
@@ -26,6 +28,8 @@ import java.util.Optional;
 @Table(name = "posts")
 class PostEntity implements Auditable<String, Long, Instant> {
     @Id
+    @GeneratedValue(strategy = jakarta.persistence.GenerationType.AUTO, generator = "posts_id_seq")
+    @SequenceGenerator(name = "posts_id_seq", sequenceName = "posts_id_seq", allocationSize = 1)
     private Long id;
     private String title;
     private String body;
@@ -90,7 +94,8 @@ class PostEntity implements Auditable<String, Long, Instant> {
 
     @Override
     public boolean isNew() {
-        return !ContextLoader.getCurrentWebApplicationContext().getBean(PostRepository.class).existsById(id);
+        if (Objects.isNull(id)) return true;
+        return !ApplicationContextProvider.getApplicationContext().getBean(PostEntityRepository.class).existsById(id);
     }
 
     @Override

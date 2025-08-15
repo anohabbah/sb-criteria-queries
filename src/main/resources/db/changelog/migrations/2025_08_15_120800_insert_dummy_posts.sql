@@ -19,3 +19,5 @@ BEGIN
         i := i + 1;
     END LOOP;
 END $$;
+
+SELECT setval('posts_id_seq', (SELECT MAX(id) FROM posts));

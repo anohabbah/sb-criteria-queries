@@ -7,4 +7,6 @@ import org.mapstruct.Mapper;
 interface PostMapper {
 
     PostDto toDto(Post post);
+
+    Post toDomain(CreatePostDto dto);
 }
