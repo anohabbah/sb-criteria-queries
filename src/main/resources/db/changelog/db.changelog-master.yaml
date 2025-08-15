@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - include:
+      file: 'migrations/2025_08_15_115500_create_post_table.sql'
+      relativeToChangelogFile: true
+  - include:
+      file: 'migrations/2025_08_15_120800_insert_dummy_posts.sql'
+      relativeToChangelogFile: true
